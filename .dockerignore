@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+backend/venv/
+backend/.venv/
+*.egg-info/
+.eggs/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Node
+phases/p6_web_ui/node_modules/
+phases/p6_web_ui/dist/
+phases/p6_web_ui/.vite/
+*.tsbuildinfo
+
+# Data (raw/processed — only the seeded DB is needed)
+data/raw/
+data/processed/
+
+# Secrets & IDE
+.env
+.env.local
+.env.*.local
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/

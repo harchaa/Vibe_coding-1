@@ -1,0 +1,26 @@
+[project]
+name = "zomato-recommendation-api"
+version = "0.1.0"
+description = "AI-powered restaurant recommendation API"
+requires-python = ">=3.11"
+
+[tool.black]
+line-length = 88
+target-version = ["py311"]
+include = '\.pyi?$'
+extend-exclude = '/(venv|\.venv|node_modules|phases/p6_web_ui/node_modules)/'
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+src = ["app", "tests", "../phases/p0_foundation", "../phases/p1_ingestion", "../phases/p2_storage", "../phases/p3_filtering", "../phases/p4_llm", "../phases/p5_api"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["B008"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = [".", ".."]

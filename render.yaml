@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: zomato-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/v1/health
+
+    envVars:
+      # ── LLM ──────────────────────────────────────────────────────────────────
+      - key: LLM_PROVIDER
+        value: openai          # change to "groq" if using Groq
+
+      - key: LLM_MODEL
+        value: gpt-4o-mini     # or "llama-3.3-70b-versatile" for Groq
+
+      - key: OPENAI_API_KEY
+        sync: false            # set this in the Render dashboard — never commit keys
+
+      # Uncomment if using Groq instead:
+      # - key: GROQ_API_KEY
+      #   sync: false
+
+      # ── CORS — set to your Vercel URL after first Vercel deploy ──────────────
+      - key: CORS_ORIGINS
+        sync: false            # e.g. https://your-app.vercel.app
+
+      # ── Optional ─────────────────────────────────────────────────────────────
+      - key: LOG_LEVEL
+        value: INFO
